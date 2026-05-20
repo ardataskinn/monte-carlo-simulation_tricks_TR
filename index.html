@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monte Carlo Simülasyonu | Arda Taşkın</title>
+  <meta name="description" content="Arda Taşkın tarafından hazırlanan Monte Carlo simülasyon rehberi; Poisson, Üstel, Gamma ve Normal dağılım üretimi, MATLAB kodları, çarpım metodu, CDF, Box-Muller ve ters dönüşüm." />
+  <meta name="keywords" content="monte carlo simülasyonu, monte carlo simulation, monte carlo yöntemi, rastgele sayı üretimi, random variate generation, poisson dağılımı, poisson simulation, üstel dağılım, exponential distribution, gamma dağılımı, gamma distribution, normal dağılım, gauss dağılımı, box-muller, ters dönüşüm, inverse transform, çarpım metodu, kümülatif cdf, matlab simülasyon, stochastic simulation, olasılık simülasyonu, beklenen değer lambda, istatistik simülasyon, operations research, arda taşkın, arda taskin, ardataskinn, arda taşkın ceng, arda taşkın bilgisayar mühendisi, arda taşkın yazılım" />
+  <meta name="author" content="Arda Taşkın" />
+  <meta name="creator" content="Arda Taşkın" />
+  <meta name="publisher" content="Arda Taşkın" />
+  <meta name="owner" content="Arda Taşkın" />
+  <meta name="copyright" content="Arda Taşkın" />
+  <meta name="application-name" content="Monte Carlo Simülasyonu" />
+  <meta name="subject" content="Monte Carlo simülasyonu, Poisson, Üstel, Gamma ve Normal dağılım üretimi" />
+  <meta name="classification" content="Education, Statistics, Simulation, Operations Research" />
+  <meta name="language" content="Turkish" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="rating" content="general" />
+  <meta name="theme-color" content="#ff9f1a" />
+  <meta name="google-site-verification" content="E5iYVKqRikFoMiUSKn_ZI0L7duNPdQgUwTGpIfepUuk" />
+  <link rel="canonical" href="https://ardataskinn.github.io/monte-carlo-simulasyon/" />
+  <meta property="og:title" content="Monte Carlo Simülasyonu | Arda Taşkın" />
+  <meta property="og:description" content="Poisson, Üstel, Gamma ve Normal dağılımlarını Monte Carlo ile üret; üç Poisson yöntemi, ters dönüşüm ve Box-Muller MATLAB örnekleri." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ardataskinn.github.io/monte-carlo-simulasyon/" />
+  <meta property="og:site_name" content="Monte Carlo Simülasyonu" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Monte Carlo Simülasyonu | Arda Taşkın" />
+  <meta name="twitter:description" content="Türkçe Monte Carlo rehberi: Poisson, Üstel, Gamma, Normal dağılım simülasyonu ve MATLAB kodları." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>Monte Carlo Simülasyonu</h1>
+
+    <div class="intro">
+      <p>Dört temel dağılım bloğu: sayısal olaylar, bekleme süreleri, birikimli süreler ve çan eğrisi. Kartlara tıkla; Poisson’da üç yöntem yan yana açılır.</p>
+      <div class="tagrow">
+        <span class="tag">Poisson → Normal</span>
+        <span class="tag">Üstel → Gamma</span>
+        <span class="tag">Box-Muller</span>
+        <span class="tag">Ters dönüşüm</span>
+      </div>
+    </div>
+
+    <section class="cards-stack" aria-label="Dağılım kartları">
+
+      <article class="dist-card" id="poisson">
+        <button class="dist-header" type="button" aria-expanded="false">
+          <span class="dist-icon">λ</span>
+          <span class="dist-title-wrap">
+            <h2>Poisson Dağılımı</h2>
+            <p class="dist-subtitle">Sayısal olaylar · üç simülasyon yolu</p>
+          </span>
+          <span class="dist-chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="dist-body">
+          <div class="dist-body-inner">
+            <div class="dist-content">
+              <div class="theory-block">
+                <h3>Teorik bilgi</h3>
+                <p>Belirli aralıkta gerçekleşen <strong>ayrık sayım olayları</strong> (dakikada gelen müşteri vb.).</p>
+                <p class="math-inline">\(E[X] = \lambda\)</p>
+                <p>\(\lambda\) küçükken döngülü yöntemler; \(\lambda \geq 30\) iken normal yaklaşım kullanılır.</p>
+              </div>
+
+              <div class="methods-grid">
+                <article class="method-card">
+                  <button class="method-header" type="button">
+                    <span class="method-badge">Yöntem A</span>
+                    <h4>Çarpım metodu</h4>
+                    <span class="method-tag">λ &lt; 30</span>
+                    <span class="method-chevron">▼</span>
+                  </button>
+                  <div class="method-body">
+                    <div class="method-body-inner">
+                      <div class="method-content">
+                        <p>Rastgele sayıları çarp; \(e^{-\lambda}\) eşiğine gelene kadar say. En basit yol.</p>
+                        <div class="terminal">
+                          <div class="terminal-bar">MATLAB — carpim_metodu.m</div>
+                          <pre class="terminal-body"><code><span class="prompt">&gt;&gt; </span>p = <span class="num">1</span>;
+sayi = <span class="num">0</span>;
+L = <span class="fn">exp</span>(-<span class="kw">lambda</span>);
+<span class="kw">while</span> p &gt; L
+    p = p * <span class="fn">rand</span>;
+    sayi = sayi + <span class="num">1</span>;
+<span class="kw">end</span>
+sayi = sayi - <span class="num">1</span>;</code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="method-card">
+                  <button class="method-header" type="button">
+                    <span class="method-badge">Yöntem B</span>
+                    <h4>Kümülatif (CDF)</h4>
+                    <span class="method-tag">Örnek 5.9 · λ &lt; 30</span>
+                    <span class="method-chevron">▼</span>
+                  </button>
+                  <div class="method-body">
+                    <div class="method-body-inner">
+                      <div class="method-content">
+                        <p>Olasılıkları formülden topla; \(U \geq F\) iken \(k\) artır. Kitaptaki matematiksel yol.</p>
+                        <div class="terminal">
+                          <div class="terminal-bar">MATLAB — kumulatif_metodu.m</div>
+                          <pre class="terminal-body"><code><span class="prompt">&gt;&gt; </span>U = <span class="fn">rand</span>;
+sayi = <span class="num">0</span>;
+F = <span class="fn">exp</span>(-<span class="kw">lambda</span>);
+<span class="kw">while</span> U &gt;= F
+    sayi = sayi + <span class="num">1</span>;
+    F = F + <span class="fn">exp</span>(-<span class="kw">lambda</span>) * (<span class="kw">lambda</span>^sayi) / <span class="fn">gamma</span>(sayi + <span class="num">1</span>);
+<span class="kw">end</span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="method-card">
+                  <button class="method-header" type="button">
+                    <span class="method-badge">Yöntem C</span>
+                    <h4>Normal yaklaşım</h4>
+                    <span class="method-tag">λ ≥ 30 zorunlu</span>
+                    <span class="method-chevron">▼</span>
+                  </button>
+                  <div class="method-body">
+                    <div class="method-body-inner">
+                      <div class="method-content">
+                        <p>Büyük \(\lambda\)’da döngüler yavaşlar. \(N(\lambda,\sqrt{\lambda})\) ile üret, negatifleri sıfırla.</p>
+                        <p class="math-inline">\(X \approx N(\mu = \lambda,\; \sigma = \sqrt{\lambda})\)</p>
+                        <div class="terminal">
+                          <div class="terminal-bar">MATLAB — normal_yaklasim.m</div>
+                          <pre class="terminal-body"><code><span class="prompt">&gt;&gt; </span>U1 = <span class="fn">rand</span>;
+U2 = <span class="fn">rand</span>;
+Z = <span class="fn">sqrt</span>(-<span class="num">2</span> * <span class="fn">log</span>(U1)) * <span class="fn">cos</span>(-<span class="num">2</span> * <span class="kw">pi</span> * U2);
+sayi = <span class="fn">round</span>(<span class="kw">lambda</span> + <span class="fn">sqrt</span>(<span class="kw">lambda</span>) * Z);
+<span class="kw">if</span> sayi &lt; <span class="num">0</span>
+    sayi = <span class="num">0</span>;
+<span class="kw">end</span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dist-card" id="exponential">
+        <button class="dist-header" type="button" aria-expanded="false">
+          <span class="dist-icon">e</span>
+          <span class="dist-title-wrap">
+            <h2>Üstel Dağılım</h2>
+            <p class="dist-subtitle">Gecikme / bekleme · ters dönüşüm</p>
+          </span>
+          <span class="dist-chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="dist-body">
+          <div class="dist-body-inner">
+            <div class="dist-content">
+              <div class="theory-block">
+                <h3>Teorik bilgi</h3>
+                <p>Ardışık olaylar arası <strong>sürekli bekleme süresi</strong>.</p>
+                <p class="math-inline">\(E[X] = \dfrac{1}{\lambda}\)</p>
+                <div class="note-box">Ortalama bekleme 2 dk denirse \(\lambda = 0{,}5\) (beklenen = \(1/\lambda\)).</div>
+              </div>
+              <p class="math-inline">\(X = -\dfrac{1}{\lambda}\ln(U)\)</p>
+              <div class="terminal">
+                <div class="terminal-bar">MATLAB — ustel.m</div>
+                <pre class="terminal-body"><code><span class="prompt">&gt;&gt; </span>X = -(<span class="num">1</span>/<span class="kw">lambda</span>) * <span class="fn">log</span>(<span class="fn">rand</span>);</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dist-card" id="gamma">
+        <button class="dist-header" type="button" aria-expanded="false">
+          <span class="dist-icon">Γ</span>
+          <span class="dist-title-wrap">
+            <h2>Gamma Dağılımı</h2>
+            <p class="dist-subtitle">Birikimli süre veya maliyet</p>
+          </span>
+          <span class="dist-chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="dist-body">
+          <div class="dist-body-inner">
+            <div class="dist-content">
+              <div class="theory-block">
+                <h3>Teorik bilgi</h3>
+                <p>\(\alpha\) şekil, \(\lambda\) hız.</p>
+                <p class="math-inline">\(E[X] = \dfrac{\alpha}{\lambda}\)</p>
+              </div>
+              <p>\(\alpha\) tam sayıysa \(\alpha\) üstelin toplamı:</p>
+              <p class="math-inline">\(X = \displaystyle\sum_{i=1}^{\alpha} -\dfrac{1}{\lambda}\ln(U_i)\)</p>
+              <div class="terminal">
+                <div class="terminal-bar">MATLAB — gamma.m</div>
+                <pre class="terminal-body"><code><span class="prompt">&gt;&gt; </span>X = <span class="fn">sum</span>((-<span class="num">1</span>/<span class="kw">lambda</span>) * <span class="fn">log</span>(<span class="fn">rand</span>(<span class="kw">alfa</span>, <span class="num">1</span>)));</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="dist-card" id="normal">
+        <button class="dist-header" type="button" aria-expanded="false">
+          <span class="dist-icon">N</span>
+          <span class="dist-title-wrap">
+            <h2>Normal Dağılım</h2>
+            <p class="dist-subtitle">Gauss · Box-Muller</p>
+          </span>
+          <span class="dist-chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="dist-body">
+          <div class="dist-body-inner">
+            <div class="dist-content">
+              <div class="theory-block">
+                <h3>Teorik bilgi</h3>
+                <p>\(\mu\) ortalama, \(\sigma\) standart sapma.</p>
+                <p class="math-inline">\(E[X] = \mu\)</p>
+              </div>
+              <p class="math-inline">\(Z = \sqrt{-2\ln U_1}\cos(2\pi U_2)\), sonra \(X = \mu + Z\sigma\)</p>
+              <div class="terminal">
+                <div class="terminal-bar">MATLAB — normal.m</div>
+                <pre class="terminal-body"><code><span class="prompt">&gt;&gt; </span>U1 = <span class="fn">rand</span>;
+U2 = <span class="fn">rand</span>;
+Z = <span class="fn">sqrt</span>(-<span class="num">2</span> * <span class="fn">log</span>(U1)) * <span class="fn">cos</span>(-<span class="num">2</span> * <span class="kw">pi</span> * U2);
+X = <span class="kw">mu</span> + (Z * <span class="kw">sigma</span>);</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <p class="footer-note">
+      <strong>Üstel → Gamma</strong> toplamı, <strong>Poisson → Normal</strong> yaklaşımı, <strong>Box-Muller</strong> ortak omurgadır.
+    </p>
+
+    <footer class="site-footer">
+      <p class="footer-name"><a href="https://ardataskinyazilim.com/" target="_blank" rel="noopener noreferrer">Arda Taşkın</a></p>
+      <nav class="footer-links" aria-label="Arda Taşkın bağlantıları">
+        <a href="https://ardataskinyazilim.com/" target="_blank" rel="noopener noreferrer">ardataskinyazilim.com</a>
+        <a href="https://github.com/ardataskinn" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/ardataskin/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.youtube.com/@ardataskinyazilim" target="_blank" rel="noopener noreferrer">YouTube</a>
+      </nav>
+      <p class="footer-related">Diğer istatistik araçları:</p>
+      <nav class="footer-links footer-links-secondary" aria-label="İlgili araçlar">
+        <a href="https://ardataskinn.github.io/data-analyse-and-plot/" target="_blank" rel="noopener noreferrer">Veri Seti Analiz Edici</a>
+        <a href="https://ardataskinn.github.io/confidence-interval-calculator/" target="_blank" rel="noopener noreferrer">Güven Aralığı</a>
+        <a href="https://ardataskinn.github.io/chi-square-independence/" target="_blank" rel="noopener noreferrer">Ki-Kare Testi</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
