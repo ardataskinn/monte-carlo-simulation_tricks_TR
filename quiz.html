@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monte Carlo Quiz | Arda Taşkın</title>
+  <meta name="description" content="Monte Carlo simülasyon quiz: terminal kodundan yöntem tahmini ve boşluk doldurma. Poisson, Üstel, Gamma, Normal MATLAB." />
+  <meta name="keywords" content="monte carlo quiz, poisson quiz, matlab quiz, simülasyon testi, yöntem tahmini, arda taşkın, arda taskin, ardataskinn" />
+  <meta name="author" content="Arda Taşkın" />
+  <meta name="theme-color" content="#ff9f1a" />
+  <link rel="canonical" href="https://ardataskinn.github.io/monte-carlo-simulasyon/quiz.html" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="quiz-page.css">
+</head>
+<body class="quiz-page">
+  <div class="wrap">
+    <div class="quiz-top">
+      <a class="quiz-back" href="index.html">← Rehber</a>
+    </div>
+
+    <h1>Monte Carlo Quiz</h1>
+
+    <section class="quiz-section" aria-label="Quiz">
+      <p class="quiz-lead">Terminal koduna bak; yöntemi tanı veya boşluğu doğru satırla doldur.</p>
+
+      <div class="quiz-grid">
+        <article class="quiz-card" id="quiz-identify">
+          <h3>Quiz 1 — Yöntem tahmini</h3>
+          <p class="quiz-hint">Aşağıdaki kod hangi yönteme ait?</p>
+          <div class="terminal quiz-terminal">
+            <div class="terminal-bar quiz-terminal-label">MATLAB</div>
+            <pre class="terminal-body quiz-terminal-code"></pre>
+          </div>
+          <div class="quiz-options" role="group" aria-label="Yöntem seçenekleri"></div>
+          <p class="quiz-feedback" hidden></p>
+          <div class="quiz-actions">
+            <p class="quiz-score" id="quiz-identify-score">Skor: 0 / 0 (0%)</p>
+            <button type="button" class="quiz-btn" id="quiz-identify-next">Sonraki soru</button>
+          </div>
+        </article>
+
+        <article class="quiz-card" id="quiz-fill">
+          <h3>Quiz 2 — Boşluk doldur</h3>
+          <p class="quiz-hint">▓▓▓ işaretli satırın doğru halini seç.</p>
+          <div class="terminal quiz-terminal">
+            <div class="terminal-bar quiz-terminal-label">MATLAB</div>
+            <pre class="terminal-body quiz-terminal-code"></pre>
+          </div>
+          <div class="quiz-options quiz-options-fill" role="group" aria-label="Kod seçenekleri"></div>
+          <p class="quiz-feedback" hidden></p>
+          <div class="quiz-actions">
+            <p class="quiz-score" id="quiz-fill-score">Skor: 0 / 0 (0%)</p>
+            <button type="button" class="quiz-btn" id="quiz-fill-next">Sonraki soru</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p class="footer-name"><a href="https://ardataskinyazilim.com/" target="_blank" rel="noopener noreferrer">Arda Taşkın</a></p>
+      <nav class="footer-links" aria-label="Arda Taşkın bağlantıları">
+        <a href="https://ardataskinyazilim.com/" target="_blank" rel="noopener noreferrer">ardataskinyazilim.com</a>
+        <a href="https://github.com/ardataskinn" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script defer src="quiz.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof initQuiz === "function") initQuiz();
+    });
+  </script>
+</body>
+</html>

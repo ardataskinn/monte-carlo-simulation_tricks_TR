@@ -20,3 +20,4 @@ document.querySelectorAll(".method-card").forEach((card) => {
     card.classList.toggle("is-open");
   });
 });
+
